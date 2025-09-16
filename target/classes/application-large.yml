@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: rag-cli
+  shell:
+    interactive:
+      enabled: true
+    noninteractive:
+      enabled: false
+
+# Ollama Configuration
+ollama:
+  base-url: http://localhost:11434
+  model: mistral
+  embedding-model: nomic-embed-text
+  max-tokens: 1500
+  temperature: 0.7
+
+# RAG Configuration - Optimized for Large Files
+rag:
+  chunk-size: 1200
+  chunk-overlap: 200
+  max-retrieved-chunks: 10
+  similarity-threshold: 0.4
+
+# Logging Configuration
+logging:
+  level:
+    com.example.ragcli: INFO
+    org.springframework.web.reactive: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

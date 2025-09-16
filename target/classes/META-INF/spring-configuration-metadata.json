@@ -1,0 +1,71 @@
+{
+  "groups": [
+    {
+      "name": "ollama",
+      "type": "com.example.ragcli.config.OllamaConfig",
+      "sourceType": "com.example.ragcli.config.OllamaConfig"
+    },
+    {
+      "name": "rag",
+      "type": "com.example.ragcli.config.RagConfig",
+      "sourceType": "com.example.ragcli.config.RagConfig"
+    }
+  ],
+  "properties": [
+    {
+      "name": "ollama.base-url",
+      "type": "java.lang.String",
+      "description": "Base URL for the Ollama API server.  <p>This is the root URL where the Ollama server is running. The default value assumes Ollama is running locally on the standard port.<\/p>  <p>Example values:<\/p> <ul>   <li>http:\/\/localhost:11434 (local default)<\/li>   <li>http:\/\/192.168.1.100:11434 (remote server)<\/li>   <li>https:\/\/ollama.example.com (HTTPS endpoint)<\/li> <\/ul>",
+      "sourceType": "com.example.ragcli.config.OllamaConfig"
+    },
+    {
+      "name": "ollama.embedding-model",
+      "type": "java.lang.String",
+      "description": "Embedding model name for vector generation.  <p>This model is used to generate vector embeddings for document chunks and user queries. The model must support the embeddings API and produce consistent vector dimensions.<\/p>  <p>Recommended embedding models:<\/p> <ul>   <li>nomic-embed-text - High-quality text embeddings (768 dimensions)<\/li>   <li>all-minilm - Smaller, faster model (384 dimensions)<\/li>   <li>mxbai-embed-large - Large model with high accuracy<\/li> <\/ul>",
+      "sourceType": "com.example.ragcli.config.OllamaConfig"
+    },
+    {
+      "name": "ollama.max-tokens",
+      "type": "java.lang.Integer",
+      "description": "Maximum number of tokens to generate in chat responses.  <p>This parameter controls the maximum length of generated responses. Higher values allow for longer, more detailed answers but may increase response time and cost.<\/p>  <p>Typical values:<\/p> <ul>   <li>500-1000: Short, concise answers<\/li>   <li>1000-2000: Medium-length responses<\/li>   <li>2000+: Long, detailed explanations<\/li> <\/ul>",
+      "sourceType": "com.example.ragcli.config.OllamaConfig"
+    },
+    {
+      "name": "ollama.model",
+      "type": "java.lang.String",
+      "description": "Chat model name for text generation.  <p>This model is used for generating responses to user questions in the RAG workflow. The model must be available in the Ollama instance and support the chat API format.<\/p>  <p>Popular models include:<\/p> <ul>   <li>mistral - Fast, efficient model<\/li>   <li>llama2 - Meta's Llama 2 model<\/li>   <li>codellama - Code-focused model<\/li>   <li>llava - Vision-language model<\/li> <\/ul>",
+      "sourceType": "com.example.ragcli.config.OllamaConfig"
+    },
+    {
+      "name": "ollama.temperature",
+      "type": "java.lang.Double",
+      "description": "Temperature parameter for response generation.  <p>Controls the randomness and creativity of generated responses. Lower values produce more focused, deterministic answers, while higher values increase creativity and variation.<\/p>  <p>Value ranges:<\/p> <ul>   <li>0.0-0.3: Very focused, deterministic<\/li>   <li>0.4-0.7: Balanced creativity and focus<\/li>   <li>0.8-1.0: High creativity, more random<\/li> <\/ul>",
+      "sourceType": "com.example.ragcli.config.OllamaConfig"
+    },
+    {
+      "name": "rag.chunk-overlap",
+      "type": "java.lang.Integer",
+      "description": "Number of characters to overlap between consecutive chunks.  <p>Overlap ensures that important information spanning chunk boundaries is not lost. This is particularly important for maintaining context across sentence and paragraph boundaries.<\/p>  <p>Typical overlap values:<\/p> <ul>   <li>50-100: Minimal overlap, faster processing<\/li>   <li>100-200: Balanced overlap, good context preservation<\/li>   <li>200-300: High overlap, maximum context preservation<\/li> <\/ul>  <p>Higher overlap increases processing time and memory usage but improves the quality of retrieved context.<\/p>",
+      "sourceType": "com.example.ragcli.config.RagConfig"
+    },
+    {
+      "name": "rag.chunk-size",
+      "type": "java.lang.Integer",
+      "description": "Maximum size of text chunks in characters.  <p>This parameter controls how large each document chunk will be when splitting markdown files. Larger chunks preserve more context but may be less precise in similarity matching. Smaller chunks are more precise but may lose context.<\/p>  <p>Recommended values based on content type:<\/p> <ul>   <li>500-800: Short documents, technical specs<\/li>   <li>800-1200: General documents, articles<\/li>   <li>1200-2000: Large documents, books<\/li> <\/ul>  <p>Note: This is measured in characters, not tokens. A rough estimate is 4 characters per token for English text.<\/p>",
+      "sourceType": "com.example.ragcli.config.RagConfig"
+    },
+    {
+      "name": "rag.max-retrieved-chunks",
+      "type": "java.lang.Integer",
+      "description": "Maximum number of chunks to retrieve for each query.  <p>This parameter controls how many similar chunks are retrieved from the vector store when answering a question. More chunks provide more context but may include irrelevant information and increase response time.<\/p>  <p>Recommended values:<\/p> <ul>   <li>3-5: Simple questions, focused answers<\/li>   <li>5-8: General questions, balanced context<\/li>   <li>8-15: Complex questions, comprehensive answers<\/li> <\/ul>  <p>Higher values increase the context window but may exceed the model's maximum input length.<\/p>",
+      "sourceType": "com.example.ragcli.config.RagConfig"
+    },
+    {
+      "name": "rag.similarity-threshold",
+      "type": "java.lang.Double",
+      "description": "Minimum similarity score threshold for chunk retrieval.  <p>This parameter controls the quality threshold for retrieved chunks. Only chunks with similarity scores above this threshold will be included in the context. Lower thresholds retrieve more chunks but may include less relevant content.<\/p>  <p>Similarity score ranges (cosine similarity):<\/p> <ul>   <li>0.8-1.0: Very high similarity, very relevant<\/li>   <li>0.6-0.8: High similarity, relevant<\/li>   <li>0.4-0.6: Moderate similarity, somewhat relevant<\/li>   <li>0.2-0.4: Low similarity, potentially irrelevant<\/li> <\/ul>  <p>Lower thresholds improve recall but may reduce precision.<\/p>",
+      "sourceType": "com.example.ragcli.config.RagConfig"
+    }
+  ],
+  "hints": []
+}
